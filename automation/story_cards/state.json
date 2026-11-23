@@ -49,7 +49,12 @@
     "vechno-usable-1e0419e5d5",
     "istochnik-znaniy-usable-068cc69b90",
     "rasskazhi-01",
-    "la-la-la-usable-4054bcb792"
+    "la-la-la-usable-4054bcb792",
+    "podnimaeshsya-usable-f5793e71d6",
+    "mne-ne-nravitsya-usable-363920faef",
+    "silnyy-01",
+    "robot-usable-3c4b8b74f3",
+    "ya-hochu-usable-ffc5f2bea1"
   ],
   "packs": [
     {
@@ -140,6 +145,16 @@
         "istochnik-znaniy-usable-068cc69b90",
         "rasskazhi-01",
         "la-la-la-usable-4054bcb792"
+      ]
+    },
+    {
+      "generated_at": "2026-11-23T18:52:24.948793+00:00",
+      "quote_ids": [
+        "podnimaeshsya-usable-f5793e71d6",
+        "mne-ne-nravitsya-usable-363920faef",
+        "silnyy-01",
+        "robot-usable-3c4b8b74f3",
+        "ya-hochu-usable-ffc5f2bea1"
       ]
     }
   ]
