@@ -54,7 +54,12 @@
     "mne-ne-nravitsya-usable-363920faef",
     "silnyy-01",
     "robot-usable-3c4b8b74f3",
-    "ya-hochu-usable-ffc5f2bea1"
+    "ya-hochu-usable-ffc5f2bea1",
+    "v-proshlom-kopatsya-01",
+    "tvoya-nezavisimost-usable-b7bf5831ab",
+    "kogda-ya-uzhe-vyrastu-usable-e7d94d9361",
+    "pomni-usable-1ad9803f7d",
+    "zaebalo-usable-e48fe625d4"
   ],
   "packs": [
     {
@@ -155,6 +160,16 @@
         "silnyy-01",
         "robot-usable-3c4b8b74f3",
         "ya-hochu-usable-ffc5f2bea1"
+      ]
+    },
+    {
+      "generated_at": "2026-11-30T19:50:26.411106+00:00",
+      "quote_ids": [
+        "v-proshlom-kopatsya-01",
+        "tvoya-nezavisimost-usable-b7bf5831ab",
+        "kogda-ya-uzhe-vyrastu-usable-e7d94d9361",
+        "pomni-usable-1ad9803f7d",
+        "zaebalo-usable-e48fe625d4"
       ]
     }
   ]
