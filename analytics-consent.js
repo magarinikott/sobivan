@@ -4,6 +4,12 @@
   let loaded = false;
   const read = () => { try { return localStorage.getItem(key); } catch { return null; } };
   const save = value => { try { localStorage.setItem(key, value); } catch { /* Choice remains valid for this page. */ } };
+  // Send custom events only after the visitor has accepted analytics.
+  window.sobivanTrackGoal = (target, params) => {
+    if (!loaded || typeof window.ym !== 'function') return false;
+    window.ym(114260647, 'reachGoal', target, params);
+    return true;
+  };
   function start() {
     if (loaded) return;
     loaded = true;
@@ -44,4 +50,33 @@
   const choice = read();
   panel.hidden = choice === 'accepted' || choice === 'declined';
   if (choice === 'accepted') start();
+
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest('a');
+    if (!link) return;
+
+    const releaseLink = link.matches('[data-release-yandex], [data-release-vk]');
+    const platformLink = releaseLink || link.matches('.hero-actions .link-button, .social-row a:not([href*="t.me/"])');
+    if (platformLink) {
+      const name = releaseLink
+        ? (link.matches('[data-release-yandex]') ? 'Яндекс Музыка' : 'VK Музыка')
+        : link.textContent.trim();
+      const platform = name === 'Yandex' ? 'Яндекс Музыка' : name === 'VK' ? 'VK Музыка' : name;
+      const placement = releaseLink ? 'Последний релиз' : link.closest('.hero-actions') ? 'Слушать' : 'Афиша';
+      window.sobivanTrackGoal('platform_click', { platform, placement });
+      if (releaseLink) {
+        const title = document.querySelector('[data-release-title]')?.textContent.trim() || '';
+        window.sobivanTrackGoal('release_click', { platform, title });
+      }
+      return;
+    }
+
+    if (link.matches('.track-slide')) {
+      const title = link.querySelector('.track-slide-meta strong')?.textContent.trim() || '';
+      window.sobivanTrackGoal('track_open', { title });
+    } else if (link.matches('.hero-telegram .banner-action, .social-row a[href*="t.me/"]')) {
+      window.sobivanTrackGoal('telegram_click');
+    }
+  }, { capture: true });
 })();

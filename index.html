@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="./styles.css?v=20260919-2300" />
     <link rel="stylesheet" href="./brandbook-redesign.css?v=1.0.7" />
     <link rel="stylesheet" href="./chords-catalog.css?v=1.2.0" />
-    <script src="./analytics-consent.js?v=114260647-2" defer></script>
+    <script src="./analytics-consent.js?v=114260647-3" defer></script>
   </head>
   <body>
     <main class="page">
@@ -597,6 +597,13 @@ Am C G Dm/F
         let touchDeltaX = 0;
         let isAnimatingLoopReset = false;
         let carouselIsVisible = !("IntersectionObserver" in window);
+        let trackBrowseTracked = false;
+
+        function trackUserBrowse() {
+          if (!trackBrowseTracked && window.sobivanTrackGoal?.('track_browse')) {
+            trackBrowseTracked = true;
+          }
+        }
 
         strip.innerHTML = loopedTracks
           .map(
@@ -655,22 +662,24 @@ Am C G Dm/F
           updateDots();
         }
 
-        function goToNext() {
+        function goToNext(userAction = false) {
           if (isAnimatingLoopReset) {
             return;
           }
 
+          if (userAction) trackUserBrowse();
           activeIndex = (activeIndex + 1) % tracks.length;
           visualIndex += 1;
           setStripPosition(true);
           updateDots();
         }
 
-        function goToPrev() {
+        function goToPrev(userAction = false) {
           if (isAnimatingLoopReset) {
             return;
           }
 
+          if (userAction) trackUserBrowse();
           activeIndex = (activeIndex - 1 + tracks.length) % tracks.length;
           visualIndex -= 1;
           setStripPosition(true);
@@ -691,18 +700,19 @@ Am C G Dm/F
 
         dots.forEach((dot, index) => {
           dot.addEventListener("click", () => {
+            if (index !== activeIndex) trackUserBrowse();
             renderTrack(index);
             startRotation();
           });
         });
 
         prevButton?.addEventListener("click", () => {
-          goToPrev();
+          goToPrev(true);
           startRotation();
         });
 
         nextButton?.addEventListener("click", () => {
-          goToNext();
+          goToNext(true);
           startRotation();
         });
 
@@ -758,9 +768,9 @@ Am C G Dm/F
         viewport?.addEventListener("touchend", () => {
           if (Math.abs(touchDeltaX) > 36) {
             if (touchDeltaX < 0) {
-              goToNext();
+              goToNext(true);
             } else {
-              goToPrev();
+              goToPrev(true);
             }
           }
 
